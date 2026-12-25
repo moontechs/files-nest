@@ -7,11 +7,15 @@ cask "filesnest" do
   desc "Self-hosted backup for iCloud Photos and Videos"
   homepage "https://github.com/moontechs/files-nest"
 
-  # Deliberately the deprecated string form. Homebrew < 6 parses a bare
-  # `:sonoma` as "== Sonoma", so the modern form would refuse to install on
-  # Sequoia or newer for anyone who hasn't updated Homebrew. The string form
-  # means ">= Sonoma" on every version; it only costs a deprecation warning.
-  depends_on macos: ">= :sonoma"
+  # Both spellings of ">= Sonoma". Homebrew 5.1.11 (2026-05) reads a bare symbol
+  # as a minimum and deprecates the string form; older Homebrew reads a bare
+  # `:sonoma` as "== Sonoma" and would refuse Sequoia or newer. So each Homebrew
+  # gets the form it reads as a minimum, and current ones print no warning.
+  if Version.new(HOMEBREW_VERSION) >= Version.new("5.1.11")
+    depends_on macos: :sonoma
+  else
+    depends_on macos: ">= :sonoma"
+  end
 
   app "FilesNest.app"
 
